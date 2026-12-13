@@ -1,0 +1,34 @@
+# Editor temporary and backup files
+*.swp
+*.swo
+*~
+*.bak
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+
+# Machine-specific configuration
+*.local
+*.local.lua
+*.local.conf
+*.local.toml
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.toml
+
+# Shell and editor history
+.bash_history*
+.python_history
+.viminfo
+
+# Application caches and logs
+.cache/
+*.log
