@@ -2,12 +2,10 @@
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
 
-# Contains minor modifications by Paul Cohen
-
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
-    *) return;;
+      *) return;;
 esac
 
 # don't put duplicate lines or lines starting with space in the history.
@@ -21,16 +19,19 @@ shopt -s histappend
 HISTSIZE=10000
 HISTFILESIZE=20000
 
-# append to the history file, clear the current session history and then
-# reload the history file, immediately before the next command. This means
-# every command is immediately appended to the history file and is available
-# in the history file to all current sessions.
-export PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
-
-# When running Tmux, make sure each pane has its own history file
-if [[ $TMUX_PANE ]]; then
-      HISTFILE=$HOME/.bash_history_tmux_${TMUX_PANE:1}
+# Maintain separate Bash history for each Tmux session.
+if [[ -n "$TMUX" ]]; then
+    tmux_session=$(tmux display-message -p '#S')
+    if [[ -n "$tmux_session" ]]; then
+        history_dir="${XDG_STATE_HOME:-$HOME/.local/state}/bash"
+        mkdir -p -m 700 "$history_dir"
+        HISTFILE="$history_dir/tmux-${tmux_session}.history"
+    fi
+    unset tmux_session history_dir
 fi
+
+# Synchronise history between interactive Bash shells.
+PROMPT_COMMAND="history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -50,7 +51,7 @@ fi
 
 # set a fancy prompt (non-color, unless we know we "want" color)
 case "$TERM" in
-    xterm-color) color_prompt=yes;;
+    xterm-color|*-256color) color_prompt=yes;;
 esac
 
 # uncomment for a colored prompt, if the terminal has the capability; turned
@@ -60,12 +61,12 @@ esac
 
 if [ -n "$force_color_prompt" ]; then
     if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
-    # We have color support; assume it's compliant with Ecma-48
-    # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
-    # a case would tend to support setf rather than setaf.)
-        color_prompt=yes
+	# We have color support; assume it's compliant with Ecma-48
+	# (ISO/IEC-6429). (Lack of such support is extremely rare, and such
+	# a case would tend to support setf rather than setaf.)
+	color_prompt=yes
     else
-        color_prompt=
+	color_prompt=
     fi
 fi
 
@@ -122,44 +123,26 @@ fi
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
 if ! shopt -oq posix; then
-    if [ -f /usr/share/bash-completion/bash_completion ]; then
-        . /usr/share/bash-completion/bash_completion
-    elif [ -f /etc/bash_completion ]; then
-        . /etc/bash_completion
-    fi
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
 fi
 
-# Set up PATH to include my dotfiles/scripts
-PATH=$PATH:~/proj/dotfiles/scripts
+# Prefer Neovim, with Vim as a fallback on remote servers.
+if command -v nvim >/dev/null 2>&1; then
+    export EDITOR=nvim
+elif command -v vim >/dev/null 2>&1; then
+    export EDITOR=vim
+fi
 
-# Set up Eiffel environment
-export ISE_EIFFEL=/usr/local/Eiffel_16.05
-export ISE_PLATFORM=linux-x86-64
-export PATH=$PATH:$ISE_EIFFEL/studio/spec/$ISE_PLATFORM/bin
+export VISUAL="$EDITOR"
 
-# Set up Rust environment
-export PATH=$PATH:~/.cargo/bin
-
-# Set up path to Microsoft mssql-tools programs
-# See: https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup-tools
-export PATH="$PATH:/opt/mssql-tools/bin"
-
-# Define function/alias for displaying text files without comment lines (beginning with '#')
+# Display non-empty, uncommented lines in text files.
 show() {
-  echo "Displaying uncommented lines (not beginning with '#') in "$1":"
-  egrep -v '(^#|^\s*$|^\s*\t*#)' $1
+    grep -Ev '^[[:space:]]*(#|$)' -- "$@"
 }
 
-# Set standard editor
-export EDITOR=nvim
-
-# Set up nvm (Node Version Manager) for managing Node.js versions.
-# See: https://github.com/nvm-sh/nvm
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# Change colors for jq so that null is red and visible.
-# See: https://jqlang.github.io/jq/manual/#colors
+# Make JSON null values red and more visible in jq output.
 export JQ_COLORS="1;31:0;37:0;37:0;37:0;32:1;37:1;37:1;34"
-
