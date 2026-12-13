@@ -1,5 +1,5 @@
 [user]
-	email = paul.cohen@seibostudios.se
 	name = Paul Cohen
+	email = paul.cohen@digitalverket.se
 [core]
-	editor = vim
+	editor = nvim
