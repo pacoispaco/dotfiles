@@ -1,28 +1,8 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+#!/usr/bin/env bash
 
-import re
-import commands
+# Display the preferred local IPv4 address.
 
-def get_ip():
-    """
-    Get local IP address or localhost if none found.
-    Needs to grab a list of network interfaces via `/sbin/ifconfig`
-    because `socket.gethostbyname[_ex]` makes a DNS query on MacOS
-    which may have trouble resolving the IP if the hostname is
-    associated to another address.
-    """
-    local = '0.0.0.0'
-    interface = ''
-    status, interfaces = commands.getstatusoutput('/sbin/ifconfig -a')
-    if status == 0:
-        pattern = re.compile('inet [^0-9]*([0-9.]*).*')
-        for line in interfaces.split('\n'):
-            m = pattern.search(line)
-            if m:
-                ip = m.group(1)
-                if ip[0:4] != '127.' and not interface:
-                    interface = ip
-    return interface or local
+ip_address=$(ip -4 route get 1.1.1.1 2>/dev/null |
+    awk '{for (i=1; i<NF; i++) if ($i=="src") {print $(i+1); exit}}')
 
-print get_ip()
+printf '%s\n' "${ip_address:-0.0.0.0}"
