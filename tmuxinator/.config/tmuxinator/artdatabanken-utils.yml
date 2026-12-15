@@ -1,0 +1,14 @@
+# /home/paco/.config/tmuxinator/artdatabanken-utils.yml
+
+# This is a tmuxinator session for working on artdatabanken-utils.
+
+name: artdatabanken-utils
+root: ~/proj/github/artdatabanken-utils
+
+windows:
+  - editor and test:
+      layout: main-vertical
+      panes:
+        - nvim apget.py artportalen.py README.md TODO.md
+        - # TODO: Activate Python environment.
+#        - source env/bin/activate

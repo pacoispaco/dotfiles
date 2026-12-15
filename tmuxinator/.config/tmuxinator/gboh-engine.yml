@@ -1,0 +1,19 @@
+# /home/paco/.config/tmuxinator/gboh-engine.yml
+
+name: gboh-engine
+root: ~/proj/bitbucket/gboh-engine/
+
+windows:
+  - editor:
+      layout: main-vertical
+      panes:
+        - nvim gboh.py gbohcli.py
+#        - source env/bin/activate; ipython
+  - curses-cli:
+      layout: main-vertical
+      panes:
+ #       - source env/bin/activate; ./gbohcli.py -s bagradas-plains.json
+  - jupyterlab-notebook:
+      layout: main-vertical
+      panes:
+#        - source env/bin/activate; jupyter lab

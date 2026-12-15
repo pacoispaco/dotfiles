@@ -1,0 +1,17 @@
+# /home/paco/.config/tmuxinator/coral.yml
+
+name: coral
+root: ~/proj/github/coral/
+
+windows:
+  - editor:
+      layout: main-vertical
+      panes:
+        - nvim tools/iocreader.py tools/iocfiles.py
+        - # TODO: Activate Python environment and run ipython.
+#        - source env/bin/activate; ipython
+  - jupyterlab-notebook:
+      layout: main-vertical
+      panes:
+        - # TODO: Activate Python environment and run jupyter lab.
+#        - source env/bin/activate; jupyter lab

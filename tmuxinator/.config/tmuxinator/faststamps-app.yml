@@ -1,0 +1,23 @@
+# /home/paco/.config/tmuxinator/faststamps-app.yml
+
+# This is a tmuxinator session for working on Faststamps
+
+name: faststamps-app
+root: ~/proj/github/faststamps
+
+windows:
+  - editor and test:
+      layout: main-vertical
+      # Synchronize all panes of this window, can be enabled before or after the pane commands run.
+      # 'before' represents legacy functionality and will be deprecated in a future release, in favour of 'after'
+      # synchronize: after
+      panes:
+        - nvim stamp-app/main.py stamp-app/search.py stamp-app/templates/index.html stamp-app/templates/search_results.html
+        - cd stamp-app; source env/bin/activate
+  - servers:
+      #layout: horizontal
+      layout: main-horizontal
+      panes:
+#        - cd stamp-catalog-api; source env/bin/activate; uvicorn main:app --reload --port 8081
+#        - cd stamp-app; source env/bin/activate; uvicorn main:app --reload --port 8080 --log-config=logging-conf.yaml
+#        - sleep 2; http GET http://127.0.0.1:8080/search?q=Ceres

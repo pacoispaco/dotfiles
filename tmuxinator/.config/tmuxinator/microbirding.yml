@@ -1,0 +1,9 @@
+name: microbirding
+root: ~/proj/github/microbirding
+
+windows:
+  - editor:
+      layout: main-vertical
+      panes:
+        - nvim README.md
+        - export ARTPORTALEN_SPECIES_API_KEY_FILE=./secrets/artportalen_species_api_key.txt; export ARTPORTALEN_OBSERVATIONS_API_KEY_FILE=./secrets/artportalen_observations_api_key.txt

@@ -1,0 +1,26 @@
+# /home/paco/.config/tmuxinator/faststamps-catalog.yml
+
+# This is a tmuxinator session for working on Faststamps
+
+name: faststamps-catalog
+root: ~/proj/github/faststamps/stamp-catalog-api
+
+windows:
+  - editor and test:
+      layout: main-vertical
+      # Synchronize all panes of this window, can be enabled before or after the pane commands run.
+      # 'before' represents legacy functionality and will be deprecated in a future release, in favour of 'after'
+      # synchronize: after
+      panes:
+        - nvim stamp-catalog-api/main.py
+#        - cd stamp-catalog-api; source env/bin/activate; pytest -vs
+  - server and http:
+      layout: horizontal
+      panes:
+#        - cd stamp-catalog-api; source env/bin/activate; uvicorn main:app --reload
+        # We need to wait 2 seconds to ensure the API is up and running
+#        - sleep 2; http get http://127.0.0.1:8000
+  - jupyter:
+      # This is for running a jupyter notebook and experimenting with the Stamps CSV file
+      panes:
+#        - cd ../faststamps-private; source env/bin/activate; 
