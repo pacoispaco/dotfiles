@@ -1,23 +1,36 @@
 # dotfiles
 
-This my project for various configuration files and setup scripts
+My personal configuration files and utility scripts, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
-## About my environment
+## Installation
 
-I always have the directory `~/proj` in my home directory. Under that directory I have directories for all my projects, software and other. One subdirectory is `~/proj/github` where I have all my github projects. This dotfiles project is handled the same way.
+Install Git and GNU Stow, then clone the repository:
 
-I am using Vundle for handling vim plugins.
-
-## Install
-
-First make sure that Vim and Python3 is installed.
-
+```bash
+git clone https://github.com/pacoispaco/dotfiles.git ~/proj/github/dotfiles
+cd ~/proj/github/dotfiles
 ```
-$ git clone https://github.com/pacoispaco/dotfiles.git ~/proj/guthub/dotfiles
 
-$ git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+Activate individual packages:
 
-$ ~/proj/github/dotfiles/setup.sh
-
-$ vim +PluginInstall
+```bash
+stow git bash tmux vim tmuxinator scripts flake8
 ```
+
+The `.stowrc` file configures Stow to target the home directory and create individual file symlinks without directory folding.
+
+## Usage
+
+```bash
+stow -n <package>  # Simulate installation
+stow <package>     # Install
+stow -D <package>  # Uninstall
+stow -R <package>  # Restow
+```
+
+## Notes
+
+- Install the required applications separately.
+- Tmux uses FiraCode Nerd Font Mono and Wayland clipboard utilities (`wl-clipboard`).
+- My Neovim configuration is maintained in a separate
+  [repository](https://github.com/pacoispaco/nvim-config).
