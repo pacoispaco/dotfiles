@@ -34,3 +34,5 @@ stow -R <package>  # Restow
 - Tmux uses FiraCode Nerd Font Mono and Wayland clipboard utilities (`wl-clipboard`).
 - My Neovim configuration is maintained in a separate
   [repository](https://github.com/pacoispaco/nvim-config).
+- The Vim configuration is just for server editing. I normally don't Stow it on my laptop.
+  To install on a server: `scp ~/proj/github/dotfiles/vim/.vimrc user@server:~/.vimrc`.
