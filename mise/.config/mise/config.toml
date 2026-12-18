@@ -1,0 +1,6 @@
+# Global mise configuration.
+
+[settings]
+self_update.auto = false
+
+[tools]

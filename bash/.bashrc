@@ -146,3 +146,8 @@ show() {
 
 # Make JSON null values red and more visible in jq output.
 export JQ_COLORS="1;31:0;37:0;37:0;37:0;32:1;37:1;37:1;34"
+
+# Activate mise if installed.
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate bash)"
+fi
