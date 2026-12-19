@@ -4,3 +4,5 @@
 self_update.auto = false
 
 [tools]
+python = "3.13.18"
+"aqua:astral-sh/uv" = "0.14.0"
