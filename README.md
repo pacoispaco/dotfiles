@@ -14,7 +14,7 @@ cd ~/proj/github/dotfiles
 Activate individual packages:
 
 ```bash
-stow git bash tmux vim tmuxinator scripts flake8
+stow <package-name>
 ```
 
 The `.stowrc` file configures Stow to target the home directory and create individual file symlinks without directory folding.
@@ -32,7 +32,6 @@ stow -R <package>  # Restow
 
 - Install the required applications separately.
 - Tmux uses FiraCode Nerd Font Mono and Wayland clipboard utilities (`wl-clipboard`).
-- My Neovim configuration is maintained in a separate
-  [repository](https://github.com/pacoispaco/nvim-config).
-- The Vim configuration is just for server editing. I normally don't Stow it on my laptop.
-  To install on a server: `scp ~/proj/github/dotfiles/vim/.vimrc user@server:~/.vimrc`.
+- My Neovim configuration is maintained in a separate [repository](https://github.com/pacoispaco/nvim-config).
+- The Vim configuration is just for server editing. I normally don't Stow it on my laptop. To install on a server: `scp ~/proj/github/dotfiles/vim/.vimrc user@server:~/.vimrc`
+- The Joplin and the MDHero Stow projects are for managing Desktop integration when installing them as Appimages.
