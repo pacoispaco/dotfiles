@@ -1,6 +1,6 @@
 # dotfiles
 
-My personal configuration files and utility scripts, managed with [GNU Stow](https://www.gnu.org/software/stow/).
+My personal configuration files and utility scripts, managed with [GNU Stow](https://www.gnu.org/software/stow/). My main laptop runs a recent version of PopOS.
 
 ## Installation
 
